@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome - Digital Devotion</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dark temple-veeramalaiamman page-welcome">
+  <img class="gate-360" src="../images/sri-veeramalaiamman-temple.png" alt="The outside of the Sri Veeramalaiamman Temple.">
+
+
+  <img class="border-dark" src="../images/white-border.png" alt="A decorative white border.">
+
+  <div class="welcome-center">
+    WELCOME TO<br><br>
+    SRI VEERAMALAIAMMAN TEMPLE
+    <small>ஸ்ரீ மாரியம்மன் கோயில்</small>
+  </div>
+
+  <!-- The pop-up opens when this button is clicked -->
+  <button class="continue-button" type="button" onclick="enterTemple()">CONTINUE INTO THE TEMPLE</button>
+
+  <!-- Footprint = HOME link -->
+  <a class="home-bottom" href="../index.html"><img class="footprint-gold" src="../images/white-feet.png" alt="A traditional Hindu symbol with two footprints and a swastika"></a>
+
+  <script>
+    // OK -> Mother Kali page. Cancel -> stay here (click the button again, or the footprint to go home).
+    function enterTemple() {
+      if (confirm("Do you accept the control of God during this experience?")) {
+        location.href = "verse/verse.html";
+      }
+    }
+  </script>
+
+
+
+
+</body>
+</html>

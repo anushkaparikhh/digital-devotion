@@ -1,0 +1,2131 @@
+@font-face {
+  font-family: "Marquee Text";
+  src: url('../fonts/ABCFavoritExtended-Bold-Trial.otf') format('opentype');
+}
+
+@font-face {
+  font-family: "GT Cinetype";
+  src: url('../fonts/GT-Cinetype-Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: "Marist";
+  src: url('../fonts/ABCMarist-Book-Trial.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Miss Fajardose';
+  src: url('../fonts/MissFajardose-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Ilai Top';
+  src: url('../fonts/IlaiTopTrial-Regular.ttf') format('truetype');
+}
+
+
+
+/* ==========================================================
+   DIGITAL DEVOTION - STYLES
+
+   HOW TO SIZE AN IMAGE
+   Every image in the HTML has a class named after its file
+   (digital.png -> class "digital"). Find that class below and
+   change its width / height (and left / top for its position).
+
+   Landing pages:  centre content: sizes use "cqw" (1cqw = 1% of the page
+                   width) and positions use % (left: 50% = centred)
+                   edge decoration (borders, stars): px from the window edge
+   Temple pages:   sizes use px
+
+   CONTENTS
+   1. Variables and base          5. Temple circles (rings)
+   2. Design helper (red boxes)   6. Temple pages (brown)
+   3. Landing pages: shared       7. Etiquette page
+   4. Landing page 1 + 2 images   8. About, gallery, reviews, form
+   ========================================================== */
+
+
+/* ---------- 1. VARIABLES AND BASE ---------- */
+
+
+:root {
+  --brown: #663910;
+  --gold: #f0c814;
+  --gold-dim: #a8801a;
+  --cream: #f5eea4;
+  --blue: #1aa7ec;
+  --pink: #ff8fa8;
+  --green: #c4e8b6;
+  --yellow: #f5c242;
+  --red: #f0415a;
+
+  --font-body: "GT Cinetype", sans-serif;
+  --font-display: "Marist", serif;
+
+  /* Temple circles: the biggest count across all temples */
+  --max: 450;
+  --ring-max: 1.25cqw;   /* thickness of the ring with the biggest count */
+  --core: 1cqw;          /* radius of the blue centre circle */
+
+  /* Brown pages: area where the text can scroll (keeps text inside the border) */
+  --pad-top: 230px;
+  --pad-bottom: 110px;
+  --pad-side: 130px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+body {
+  position: relative;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  object-fit: contain;
+}
+
+body.landing {
+  background: var(--cream);
+  color: var(--blue);
+}
+
+body.dark {
+  background: var(--brown);
+  color: var(--gold);
+}
+
+
+/* ---------- 2. DESIGN HELPER ----------
+   Draws a red dashed box around every image so you can see its size,
+   even before the image file exists.
+   DELETE THIS RULE WHEN YOU ARE DONE SIZING. 
+img {
+  outline: 2px dashed rgba(255, 0, 0, 0.5);
+} */
+
+
+/* ---------- 3. LANDING PAGES: SHARED ----------
+   Everything sits on a "stage" that keeps the 1280 x 832 shape
+   and scales to fit the window. */
+.landing-link {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100vh * 1280 / 832));
+  height: min(100vh, calc(100vw * 832 / 1280));
+  transform: translate(-50%, -50%);
+  container-type: size;           /* makes "cqw" mean 1% of the stage width */
+}
+
+/* Everything directly on the stage is placed by its CENTRE (left / top) */
+.stage > * {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* Decoration that fills the WHOLE WINDOW (not just the stage), so it always
+   reaches the screen edges: the dashed outline, borders, stars and red text.
+   A "layer" is set back from the window edges by --gap (set per image in
+   section 4). Bigger --gap = smaller image. */
+.layer {
+  position: fixed;
+  left: var(--gap);
+  top: var(--gap);
+  width: calc(100% - 2 * var(--gap));
+  height: calc(100% - 2 * var(--gap));
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Text on the landing pages */
+.welcome-text,
+.explain {
+  left: 50%;
+  font-size: 1.56cqw;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #0A90C3;
+}
+
+.welcome-text {
+  color: #0A90C3;
+}
+
+.devotion {
+  left: 50%;
+  font-size: 30pt;
+  font-family: "Marist", serif;
+  white-space: nowrap;
+  color: #EF433D;                      /* the letter colour */
+  -webkit-text-stroke: 4px #FC8EA6;    /* the outline colour and thickness */
+  paint-order: stroke fill; 
+  stroke-linejoin: round;           /* draws the letters over the outline */
+}
+
+.hint {
+  left: 50%;
+  font-size: 1cqw;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.pin-label {
+  font-size: 1cqw;
+  white-space: nowrap;
+}
+
+/* The little "i" (hover it to see the title text) */
+.info {
+  display: inline-block;
+  width: 1.7cqw;
+  height: 1.7cqw;
+  margin-left: 0.6cqw;
+  border: 0.15cqw solid var(--blue);
+  border-radius: 50%;
+  font: 1.1cqw/1.5cqw var(--font-body);
+  text-align: center;
+  color: var(--blue);
+  vertical-align: middle;
+  cursor: help;
+}
+
+/* Red text that loops around the edge of the window (see js/ticker.js).
+   Change the font here; its distance from the edge is MARGIN in js/ticker.js. */
+.ticker {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ticker text {
+  font: 700 20px "Marquee Text", sans-serif;
+  fill: #EF433D;          /* the letter colour */
+  stroke: #FC8EA6;        /* the outline colour */
+  stroke-width: 2px;      /* the outline thickness */
+  stroke-linejoin: round; /* keeps the corners of letters smooth */
+  paint-order: stroke fill;
+}
+
+
+
+/* ---------- 4. LANDING PAGE 1 + 2: IMAGES ----------
+   Class name = image file name. Change width / height to resize,
+   left / top (% of the page) to move. */
+
+/* -- decoration layers: only --gap, in px (distance from the window edge) -- */
+.dashed-outline { --gap: 0px; }      /* dashed outline: stays at the very edge */
+.border-blue    { --gap: 50px; }     /* thin blue border */
+.border-flourish{ --gap: 36px; }     /* flourish decoration */
+
+/* -- corner stars (same image, four corners). Size and distance from the
+      window corner are in px. -- */
+.star {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+}
+.star-top-left     { left: 60px;  top: 60px; }
+.star-top-right    { right: 60px; top: 60px; }
+.star-bottom-left  { left: 60px;  bottom: 60px; }
+.star-bottom-right { right: 60px; bottom: 60px; }
+
+/* -- the big "Digital" title image -- */
+.digital {
+  left: 50%;
+  width: 40cqw;
+  height: 14cqw;
+}
+
+/* -- footprint (on landing page 2 it is the HOME link) -- */
+.footprint-pink {
+  width: 4.4cqw;
+  height: 4.8cqw;
+}
+.home {
+  left: 50%;
+  top: 86.3%;
+}
+.home img {
+  display: block;
+}
+
+/* -- landing page 2 only -- */
+.compass     { left: 49.9%; top: 16.5%; width: 8.75cqw; height: 4.7cqw; }
+.pray-left   { left: 21.1%; top: 55%;   width: 6.6cqw;  height: 9.4cqw; }
+.pray-right  { left: 78.3%; top: 55%;   width: 6.6cqw;  height: 9.4cqw; }
+.pin-left    { left: 21.3%; top: 70.2%; width: 3.6cqw;  height: 3.6cqw; }
+.pin-right   { left: 75.7%; top: 70.2%; width: 3.6cqw;  height: 3.6cqw; }
+.dashed-line { left: 49.8%; top: 77%;   width: 51.9cqw; height: 3.9cqw; }
+
+.pin-label-left  { left: 21.3%; top: 65.6%; }
+.pin-label-right { left: 75.7%; top: 65.6%; }
+
+.worship {
+  left: 49.6%;
+  top: 69.4%;
+  width: 40.8cqw;
+  z-index: 5;
+}
+
+/* The closed box. Big text lives here and may go past the rectangle. */
+.worship summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.75cqw;                  /* the blue rectangle */
+  border: 0.15cqw solid var(--blue);
+  border-radius: 0.8cqw;
+  color: #EF433D;                      /* the letter colour */
+  -webkit-text-stroke: 4px #FC8EA6;    /* the outline colour and thickness */
+  paint-order: stroke fill; 
+  stroke-linejoin: round;   
+  font-family: "Miss Fajardose", cursive;
+  font-size: 4.5cqw;                /* only affects the closed box */
+  font-weight: 400;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+
+.worship summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The list that opens below */
+.worship-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 0.4cqw;
+  border: 0.15cqw solid var(--blue);
+  border-radius: 0.8cqw;
+  background: var(--cream);
+  list-style: none;
+  overflow: hidden;
+}
+
+.worship-list a {
+  display: block;
+  padding: 0.7cqw 1.2cqw;
+  font: 1.3cqw var(--font-body);    /* the list text size: change here */
+  color: var(--blue);
+}
+
+.worship-list a:hover {
+  background: var(--blue);
+  color: var(--cream);
+}
+
+/* -- text positions, page by page -- */
+.page-index .welcome-text { top: 21.4%; }
+.page-index .digital      { top: 34.3%; }
+.page-index .devotion     { top: 48.1%; }
+.page-index .explain      { top: 54.3%; }
+.page-index .hint         { top: 76.9%; }
+.page-index .footprint-pink { left: 50%; top: 86.3%; }
+
+.page-choose .welcome-text { top: 33.9%; }
+.page-choose .digital      { top: 46.9%; }
+.page-choose .devotion     { top: 60.7%; }
+
+
+/* ---------- 5. TEMPLE CIRCLES (landing page 2) ----------
+   Each temple is a blue circle with one ring per type of digital presence.
+   In the HTML you write the counts:  style="--reviews:450; --social:420; --web:0"
+   Ring thickness = count / --max (top of this file) * --ring-max. */
+.temple {
+  /* thickness of each ring */
+  --t-reviews: calc(var(--reviews) / var(--max) * var(--ring-max));
+  --t-social:  calc(var(--social)  / var(--max) * var(--ring-max));
+  --t-web:     calc(var(--web)     / var(--max) * var(--ring-max));
+  /* outer radius of each ring (each one sits outside the one before) */
+  --r-reviews: calc(var(--core) + var(--t-reviews));
+  --r-social:  calc(var(--r-reviews) + var(--t-social));
+  --r-web:     calc(var(--r-social) + var(--t-web));
+  cursor: pointer;
+}
+
+/* Where each temple sits on the page */
+.temple-1 { left: 22.9%; top: 35.6%; }
+.temple-2 { left: 49.8%; top: 26%; }
+.temple-3 { left: 73.1%; top: 35.7%; }
+
+.ring,
+.core {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border-style: solid;
+}
+
+.ring {
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  border-width: var(--t);
+}
+
+.ring-reviews { --r: var(--r-reviews); --t: var(--t-reviews); border-color: var(--pink); }
+.ring-social  { --r: var(--r-social);  --t: var(--t-social);  border-color: var(--green); }
+.ring-web     { --r: var(--r-web);     --t: var(--t-web);     border-color: var(--yellow); }
+
+.ring:hover {
+  opacity: 0.65;
+}
+
+.core {
+  width: calc(2 * var(--core));
+  height: calc(2 * var(--core));
+  border-width: 0.3cqw;
+  border-color: var(--blue);
+}
+
+/* Temple name above the circle */
+.temple-name {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--r-web) + 0.8cqw);
+  transform: translateX(-50%);
+  font-size: 1cqw;
+  white-space: nowrap;
+}
+
+/* Hover text below the circle (only the ring you hover shows its label) */
+.label {
+  position: absolute;
+  left: 0;
+  top: calc(var(--r-web) + 1.2cqw);
+  display: none;
+  transform: translateX(-50%);
+  font-size: 1cqw;
+  font-weight: 700;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.temple:has(.ring-reviews:hover) .label-reviews,
+.temple:has(.ring-social:hover)  .label-social,
+.temple:has(.ring-web:hover)     .label-web {
+  display: block;
+}
+
+
+/* ---------- 6. TEMPLE PAGES (brown) ---------- */
+
+/* Border image, set back from the edges by --gap (bigger = smaller border) */
+.border-dark {
+  --gap: 40px;
+  position: absolute;
+  left: var(--gap);
+  top: var(--gap);
+  width: calc(100% - 2 * var(--gap));
+  height: calc(100% - 2 * var(--gap));
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.footprint-gold {
+  display: block;
+  width: 56px;
+  height: 60px;
+}
+
+.continue-button {
+  position: absolute;
+  left: 50%;
+  top: 66%;                       /* change to move it up or down */
+  transform: translateX(-50%);
+  padding: 8px 34px;
+  border: 2px solid var(--gold);
+  border-radius: 40px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--gold);
+  font: 700 18px var(--font-body);
+  cursor: pointer;
+}
+
+.continue-button:hover {
+  background: var(--gold);
+  color: var(--brown);
+}
+
+/* Footprint = home link, at the top (temple pages) or bottom (welcome page) */
+.home-top {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+}
+
+.home-bottom {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  scale: 1.2;
+}
+
+/* Gods marquee. The two ".gods-set" blocks in the HTML must be identical:
+   the track slides left by exactly one set, then starts again. */
+.gods {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 50px;
+  overflow: hidden;
+}
+
+.gods-track {
+  display: flex;
+  width: max-content;
+  animation: gods-slide 80s linear infinite;   /* change 30s to change the speed */
+}
+
+.gods-set {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100vw;
+  height: 50px;
+}
+
+.god {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  font-size: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.god-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.god-circle {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+
+@keyframes gods-slide {
+  to { transform: translateX(-50%); }
+}
+
+/* Temple name */
+.temple-vee {
+  --brown: #F5C43D;      /* the dark background color */
+  --gold: #FFF4DB;       /* highlights, active nav link, play button */
+  --gold-dim: #C01F26;   /* decorative border and inactive links */
+  --cream: #190402;      /* light text */
+}
+
+.title {
+  position: absolute;
+  top: 150px;
+  width: 100%;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+  z-index: 2;
+}
+
+
+.title small,
+.welcome-center small {
+  display: block;
+  font-family: "Ilai Top", sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+  font-style: normal;
+}
+
+/* Scrolling area (inside the border) */
+.content {
+  position: absolute;
+  top: var(--pad-top);
+  bottom: var(--pad-bottom);
+  left: var(--pad-side);
+  right: var(--pad-side);
+  padding-right: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+
+
+/* Music button + navigation bar */
+.pause-button {
+  position: absolute;
+  bottom: 68px;
+  left: 50%;
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--brown);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 56px;
+  font-size: 18px;
+}
+
+.nav a {
+  color: var(--gold-dim);
+}
+
+.nav a.on {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Welcome page */
+.gate-360 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+}
+
+
+/* ---------- 7. ETIQUETTE PAGE ---------- */
+.ceiling {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(8px) brightness(0.8);
+}
+
+.brown-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(102, 57, 16, 0.45);
+  pointer-events: none;
+}
+
+.blue-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 136, 255, 0.45);
+  pointer-events: none;
+}
+
+/* One column (title, heading, box, checkbox) so nothing can overlap */
+.etiquette-layout {
+  position: absolute;
+  top: 40px;
+  bottom: 130px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(600px, calc(100% - 2 * var(--pad-side)));
+  transform: translateX(-50%);
+}
+
+.etiquette-layout .title {
+  position: static;
+  margin-bottom: 50px;      /* space for the top ornaments */
+}
+
+.page-heading {
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.box-head {
+  padding: 22px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 20px;
+  text-align: center;
+}
+
+.box-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow-y: auto;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.box-scroll p {
+  margin-bottom: 16px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.agree {
+  margin-top: 20px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.agree input {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-right: 12px;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.agree input:checked {
+  background: var(--gold);
+}
+
+
+/* ---------- 8. ABOUT, GALLERY, REVIEWS, FORM ---------- */
+.content h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.content p {
+  max-width: 600px;
+  margin-bottom: 16px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.centered {
+  text-align: center;
+}
+
+.text-column {
+  max-width: 602px;       /* was 577px: the box is 25px wider, so the scrollbar moves 25px right */
+  padding-right: 25px;    /* the text keeps its old width (602 - 25 = 577) */
+  margin: 0 auto;
+  height: 384px;
+  overflow-y: auto;
+}
+
+/* Gallery */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;   /* add this line */
+  gap: 70px;
+}
+
+.column-text {
+  flex: 0 0 300px;
+}
+
+.video {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.video-thumb {
+  flex: none;
+  width: 96px;
+  height: 128px;
+  object-fit: cover;
+}
+
+.video h3 {
+  font-size: 18px;
+}
+
+.video small {
+  display: block;
+  font-size: 13px;
+}
+
+/* Reviews: each review is a row of 3 columns (left pictures | text | right pictures).
+   The row is centred, and every review uses the same columns, so the pictures of
+   each new review line up in the side margins as you scroll. */
+.review {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 600px) 130px;   /* picture | text | picture */
+  justify-content: center;                               /* centres the whole row */
+  align-items: start;
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.review-images {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review p {
+  max-width: none;               /* the text column width is set by the grid above */
+}
+
+.review-img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+}
+
+.review h3 {
+  font-size: 24px;
+}
+
+.review h3 span {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Reviews page: ONE review at a time. Scrolling swaps it for the next one with a
+   fade + slide (the swapping is done by js/reviews.js). */
+.review-stage {
+  padding: 0;
+  overflow: hidden;
+}
+
+.review-stage .review {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow-y: auto;                     /* a very long review can still scroll inside itself */
+  opacity: 0;
+  transform: translateY(60px);          /* waiting below... */
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;   /* speed of the swap */
+}
+
+.review-stage .review.before {
+  transform: translateY(-60px);         /* ...or already gone above */
+}
+
+.review-stage .review.active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Little dots at the right edge: one per review, click to jump */
+.review-dots {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-50%);
+}
+
+.review-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.review-dots button.on {
+  background: var(--gold);
+}
+
+
+/* Prayer service form */
+form label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+form input,
+form select {
+  width: 330px;
+  max-width: 100%;
+  height: 38px;
+  padding: 0 16px;
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+}
+
+form select option {
+  background: var(--brown);
+}
+
+form .row {
+  display: flex;
+  gap: 10px;
+}
+
+form .row input {
+  width: 160px;
+}
+
+form button {
+  margin-top: 24px;
+  padding: 10px 28px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--gold);
+  color: var(--brown);
+  font: 700 17px var(--font-body);
+  cursor: pointer;
+}
+
+/* ---------- NEW PAGES: deity page + verse page ---------- */
+
+/* Gold strips down both edges */
+.gold-strip {
+  position: absolute;
+  top: 0;
+  width: 38px;            /* strip width */
+  height: 100%;
+  object-fit: fill;
+  z-index:1;
+}
+
+.gold-strip-left  { left: 0; }
+.gold-strip-right { right: 0; }
+
+/* Deity page: left text | picture | right text */
+.deity-layout {
+  position: absolute;
+  top: 150px;
+  bottom: 130px;
+  left: 130px;
+  right: 130px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* the two text columns share the leftover space */
+  align-items: center;                   /* centres everything up and down */
+  gap: 30px;
+}
+
+.kali-photo {
+  height: 100%;
+  max-height: 470px;      /* picture size: change this */
+  border-radius: 12px;
+}
+
+.deity-left h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.deity-left p {
+  margin-bottom: 20px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.deity-right p {
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.deity-right ul {
+  margin-bottom: 14px;
+  padding-left: 12px;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.deity-right li::before {
+  content: "\00b7";       /* the small dot */
+  margin-right: 10px;
+}
+
+/* Verse page: everything centred in the middle of the window */
+.verse-layout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.verse {
+  max-width: 480px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.verse-continue {
+  font-size: 16px;
+}
+
+.verse-continue:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================================
+   NEW PAGES: side rectangles, prayer form, social pages
+   (paste at the bottom of css/style.css)
+   ========================================================== */
+
+/* ---------- SIDE RECTANGLES WITH FLOWING TEXT ----------
+   Two rectangles, one on each side. Text starts in the left one and
+   continues in the right one when the left is full.
+   Change the sizes here and the text lines up by itself. */
+.side-text {
+  --rect-inset: 35px;        /* space between window edge and rectangle */
+  --rect-w: 210px;           /* rectangle width */
+  --rect-top: 183px;         /* distance from the top of the window */
+  --rect-h: 465px;           /* rectangle height */
+  --rect-border: 5px;        /* blue border thickness */
+  --rect-pad: 8px;           /* space between border and text */
+  --rect-edge: calc(var(--rect-border) + var(--rect-pad));
+  --rect-text-w: calc(var(--rect-w) - 2 * var(--rect-edge));
+
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.side-rect {
+  position: absolute;
+  top: var(--rect-top);
+  width: var(--rect-w);
+  height: var(--rect-h);
+  border: var(--rect-border) solid var(--blue);
+  background: var(--cream);
+}
+
+.side-rect-left  { left: var(--rect-inset); }
+.side-rect-right { right: var(--rect-inset); }
+
+/* One text box that spans both rectangles and is split into 2 columns,
+   so the text of the left column carries on in the right one */
+.side-flow {
+  position: absolute;
+  top: calc(var(--rect-top) + var(--rect-edge));
+  height: calc(var(--rect-h) - 2 * var(--rect-edge));
+  left: calc(var(--rect-inset) + var(--rect-edge));
+  right: calc(var(--rect-inset) + var(--rect-edge));
+  columns: 2;
+  column-fill: auto;                                       /* fill the left column first */
+  column-gap: calc(100% - 2 * var(--rect-text-w));         /* the space between the rectangles */
+  overflow: hidden;
+  color: #c8281e;
+  font-size: 13px;
+  line-height: 1.22;
+}
+
+.side-flow p {
+  margin-bottom: 10px;
+}
+
+/* Pages with rectangles: keep the middle content between them */
+.has-sides .content {
+  left: 260px;
+  right: 260px;
+}
+
+
+/* ---------- PRAYER SERVICE FORM ---------- */
+.service-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.service-form label {
+  margin: 10px 0 4px 4px;
+  font-size: 16px;
+}
+
+.service-form input,
+.service-form select {
+  width: 100%;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 15px;
+  color-scheme: dark;                 /* makes the date picker readable */
+}
+
+.service-form .row input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+/* "Type" dots: Daily / Monthly / Multiple Dates */
+.radios {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.radios label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.radios input {
+  appearance: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.radios input:checked {
+  background: var(--gold);
+}
+
+.form-bottom {
+  grid-column: 1 / -1;                /* spans both columns */
+  text-align: center;
+}
+
+.total-line {
+  margin: 16px auto 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.service-form button {
+  margin-top: 10px;
+  padding: 4px 22px;
+  border: 2px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.service-form button:hover {
+  background: var(--gold);
+  color: var(--brown);
+}
+
+
+/* ---------- SOCIAL MEDIA PRESENCE (circles) ---------- */
+.bubbles {
+  position: absolute;
+  top: 170px;
+  bottom: 100px;
+  left: 260px;
+  right: 260px;
+}
+
+/* The 4 sizes. Put size-1 ... size-4 on a circle in the HTML to pick its size. */
+.size-1 { --size: 300px; }
+.size-2 { --size: 262px; }
+.size-3 { --size: 222px; }
+.size-4 { --size: 130px; }
+
+.bubble {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;     /* name at the top, numbers at the bottom */
+  width: var(--size);
+  height: var(--size);
+  padding: 36px 0 34px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.bubble:hover {
+  background: rgba(240, 200, 20, 0.15);
+}
+
+/* Where each circle sits (centre of the circle, in % of the area) */
+.bubble-facebook  { left: 19%; top: 28%; }
+.bubble-youtube   { left: 59%; top: 23%; }
+.bubble-tiktok    { left: 83%; top: 43%; }
+.bubble-instagram { left: 49%; top: 64%; }
+
+.bubble-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+
+/* The smallest circle has no room for a picture: name and numbers sit in the middle */
+.size-3 .bubble-img {
+  width: 36%;
+  height: 36%;
+}
+
+.size-4 {
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+}
+
+.size-4 .bubble-img {
+  display: none;
+}
+
+
+/* ---------- SOCIAL PROFILE PAGES ---------- */
+.post-layout {
+  position: absolute;
+  top: 215px;
+  bottom: 120px;
+  left: 260px;
+  right: 260px;
+  display: grid;
+  grid-template-columns: 270px 170px 260px;   /* picture | profiles | caption + comments */
+  justify-content: center;                    /* centres the 3 columns between the rectangles */
+  gap: 24px;
+}
+
+.post-photo {
+  width: 100%;
+  height: 100%;
+  max-height: 365px;
+  object-fit: cover;
+}
+
+/* Middle column: the current page is the big circle */
+.profiles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.profile-img {
+  width: 54px;
+  height: 54px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile.current .profile-img {
+  width: 100px;
+  height: 100px;
+}
+
+.profile:hover .profile-img {
+  background: rgba(240, 200, 20, 0.3);
+}
+
+.profile-followers {
+  margin-top: auto;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 50px;
+}
+
+/* Right column: scrolls */
+.post-scroll {
+  overflow-y: auto;
+  padding-right: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+  font-size: 14px;
+  line-height: 1.3;
+  max-height: 365px;
+}
+
+.post-scroll p {
+  margin-bottom: 12px;
+}
+
+.post-stats {
+  display: flex;
+  gap: 14px;
+}
+
+.post-stats span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-like,
+.icon-comment {
+  width: 18px;
+  height: 18px;
+}
+
+.comment {
+  margin-bottom: 14px;
+}
+
+.comment h4 {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ==========================================================
+   SRI VEERAMALAIAMMAN TEMPLE (paste at the bottom of css/style.css)
+   Every page of this temple has class "temple-veeramalaiamman" on <body>.
+   ========================================================== */
+
+/* Hides anything with the "hidden" attribute (used by the sliders and the donation page) */
+[hidden] {
+  display: none !important;
+}
+
+/* This temple's colours: change them here and every page of the temple follows */
+.temple-veeramalaiamman {
+  --brown: #5a1a1a;        /* background */
+  --gold: #fff3e0;         /* text, play button, current nav link */
+  --gold-dim: #d6a8a3;     /* other nav links */
+}
+
+/* Circle sizes for this temple (the 4 tiers) */
+.temple-veeramalaiamman .size-1 { --size: 300px; }
+.temple-veeramalaiamman .size-2 { --size: 255px; }
+.temple-veeramalaiamman .size-3 { --size: 178px; }
+.temple-veeramalaiamman .size-4 { --size: 130px; }
+
+/* Where the circles sit on the Social Media page */
+.bubbles-v .bubble-facebook  { left: 27%; top: 44%; }
+.bubbles-v .bubble-instagram { left: 80%; top: 27%; }
+.bubbles-v .bubble-youtube   { left: 63%; top: 62%; }
+
+/* Navigation bar icons (next to About, Services, Gallery) */
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-icon {
+  height: 28px;
+}
+
+/* Page heading under the temple name (Gallery, Deities, Social Media, Donation) */
+.sub-heading {
+  position: absolute;
+  top: 205px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* Deity / welcome layout: left text | picture | right text (also used by the first temple's Kali page) */
+.deity-layout {
+  position: absolute;
+  top: 150px;
+  bottom: 130px;
+  left: 130px;
+  right: 130px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.kali-photo {
+  height: 100%;
+  max-height: 470px;
+  border-radius: 12px;
+}
+
+.deity-left h2 {
+  margin-bottom: 20px;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.deity-left p {
+  margin-bottom: 20px;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.deity-right p {
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.deity-right ul {
+  margin-bottom: 14px;
+  padding-left: 12px;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.deity-right li::before {
+  content: "\00b7";
+  margin-right: 10px;
+}
+
+/* Mother Kali page of this temple */
+.title-high {
+  top: 25px;                 /* temple name near the top (no gods marquee on this page) */
+}
+
+.deity-layout-wide {
+  top: 160px;
+  bottom: 120px;
+  left: 260px;
+  right: 260px;
+  grid-template-columns: 1fr 298px 1fr;
+  gap: 17px;
+}
+
+.deity-layout-wide .kali-photo {
+  width: 298px;
+  height: 440px;
+  max-height: none;
+  object-fit: contain;
+}
+
+.deity-layout-wide .deity-right p,
+.deity-layout-wide .deity-right ul {
+  font-size: 17px;
+}
+
+.continue-link {
+  position: absolute;
+  left: 50%;
+  bottom: 150px;
+  z-index: 4;
+  transform: translateX(-50%);
+  font-size: 22px;
+}
+
+.continue-link:hover {
+  text-decoration: underline;
+}
+
+/* About page: heading, then picture | text | picture */
+.about-layout {
+  position: absolute;
+  top: 210px;
+  bottom: 110px;
+  left: 245px;
+  right: 245px;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-row {
+  flex: 1;
+  min-height: 0;
+}
+
+.about-text {
+  height: 80%;
+  margin: 0 230px;               /* room for the two images */
+  padding-right: 15px;
+  overflow-y: auto;              /* only the text scrolls */
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.about-img-left,
+.about-img-right {
+  position: absolute;
+  top: 330px;
+  width: 160px;
+  z-index: 3;
+}
+
+.about-img-left  { left: 245px; }
+.about-img-right { right: 280px; }
+
+.about-layout h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+} 
+
+
+/* Sliders: Gallery photos and Deities */
+.slider {
+  position: absolute;
+  top: 240px;
+  bottom: 120px;
+  left: 245px;
+  right: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-gallery { gap: 140px; }      /* space between the photo and the arrows */
+.slider-deities { gap: 14px; }
+
+.slides {
+  flex: none;
+}
+
+.slider-gallery .slides {
+  width: 360px;
+}
+
+.slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.slide p {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.gallery-photo {
+  width: 345px;
+  height: 233px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.deity-slide {
+  display: grid;
+  grid-template-columns: 210px 242px 190px;   /* text | picture | text */
+  gap: 28px;
+  align-items: center;
+  text-align: left;
+}
+
+.deity-slide h2 {
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.deity-slide p {
+  margin-bottom: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.deity-photo {
+  width: 242px;
+  height: 360px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+/* The < and > buttons (drawn with CSS, no image needed) */
+.arrow {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 60px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.arrow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: solid var(--gold);
+  border-width: 0 0 2px 2px;
+  transform: translate(-30%, -50%) rotate(45deg);
+}
+
+.arrow-next::before {
+  border-width: 2px 2px 0 0;
+  transform: translate(-70%, -50%) rotate(45deg);
+}
+
+/* Reviews on pages with side rectangles: narrower columns */
+.has-sides .review {
+  grid-template-columns: 110px minmax(0, 1fr) 110px;
+  gap: 16px;
+}
+
+.has-sides .review-img {
+  width: 108px;
+  height: auto;
+}
+
+.review h3 a {
+  font-size: 20px;
+}
+
+/* Services page: link to the donation page */
+.donate-link {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.donate-link a:hover {
+  text-decoration: underline;
+}
+
+/* Donation page */
+.donation-area {
+  position: absolute;
+  top: 240px;
+  bottom: 120px;
+  left: 260px;
+  right: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+#donate-start {
+  width: 320px;
+}
+
+.donation-text {
+  margin-top: 56px;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.donation-text p {
+  margin-bottom: 20px;
+}
+
+.donation-text ul {
+  padding-left: 8px;
+  list-style: none;
+}
+
+.donation-text li::before {
+  content: "\00b7";
+  margin-right: 8px;
+}
+
+.donate-button {
+  display: block;
+  margin: 24px auto 0;
+  padding: 6px 24px;
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.donate-button:hover {
+  background: var(--gold);
+  color: var(--brown);
+}
+
+/* The video frame that appears after donating */
+#donate-thanks {
+  text-align: center;
+}
+
+.donation-frame {
+  width: 640px;
+  max-width: 100%;
+  height: 280px;
+  margin-top: 22px;
+  background: #d9d9d9;               /* grey frame, as in the design */
+}
+
+.donation-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                 /* fills the frame; use "contain" to show the whole video */
+  opacity: 0;                        /* hidden until the video file has loaded (see js/donation.js) */
+}
+
+.donation-video.ready {
+  opacity: 1;
+}
+
+.blessed {
+  margin-top: 30px;
+  font-size: 18px;
+}
+
+
+/* First page (welcome): photo, light border, and a blurred glass panel behind the text */
+.temple-veeramalaiamman .welcome-center {
+  width: 394px;
+  padding: 50px 0;
+  border-radius: 12px;
+  background:rgba(90, 26, 26, 0.45) ;          /* brown tint: change the last number for more / less */
+  backdrop-filter: blur(10px);                 /* blurs the photo behind the panel */
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-shadow: none;
+}
+
+
+.temple-veeramalaiamman.page-welcome .home-bottom {
+  bottom: 84px;                                 /* footprint sits inside the border */
+}
+
+/* ==========================================================
+   SRI THENDAYUTHAPANI TEMPLE (paste at the bottom of css/style.css,
+   after the two earlier pastes). Every page of this temple has
+   class "temple-thendayuthapani" on <body>.
+   ========================================================== */
+
+/* This temple's colours */
+.temple-thendayuthapani {
+  --brown: #ffb8b8;        /* background (pink) */
+  --gold: #1f55b8;         /* text, lines, play button (blue) */
+  --gold-dim: #8f90c8;     /* other nav links */
+}
+
+
+/* Circle sizes (the 4 tiers) */
+.temple-thendayuthapani .size-1 { --size: 300px; }
+.temple-thendayuthapani .size-2 { --size: 255px; }
+.temple-thendayuthapani .size-3 { --size: 178px; }
+.temple-thendayuthapani .size-4 { --size: 130px; }
+
+/* Page headings that sit a little lower (About, Calendar, Archanai) */
+.sub-heading-low {
+  top: 219px;
+}
+
+/* Scroll areas: thin blue scrollbar */
+.timeline-area,
+.deities-scroll,
+.archanai-area {
+  position: absolute;
+  bottom: 110px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+/* ---------- About: intro + timeline ---------- */
+.timeline-area {
+  top: 262px;
+  left: 340px;
+  right: 300px;
+  padding-right: 40px;
+}
+
+.timeline-area p {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.about-intro {
+  margin-bottom: 40px;
+}
+
+/* One event = year | line + dot | picture, title, text */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 46px 1fr;
+}
+
+.timeline-year {
+  padding-top: 16px;
+  text-align: right;
+}
+
+.timeline-mid {
+  position: relative;
+}
+
+.timeline-mid::before {             /* the vertical line */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+
+.timeline-mid::after {              /* the dot */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 21px;
+  width: 8px;
+  height: 8px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  background: var(--brown);
+  transform: translateX(-50%);
+}
+
+.timeline-body {
+  padding: 0 0 36px 20px;
+}
+
+.timeline-img {
+  display: block;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 14px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.timeline-body h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* ---------- Calendar: grid of days ---------- */
+.calendar-area {
+  position: absolute;
+  top: 265px;
+  bottom: 110px;
+  left: 260px;
+  right: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(6, 100px);   /* 6 columns of 100px: change here */
+  border: 4px solid var(--gold);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;            /* date at the top, event name at the bottom */
+  height: 117px;
+  padding: 10px;
+  border: 2px solid var(--gold);
+}
+
+.day-date {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.day-event {
+  font-size: 14px;
+}
+
+/* ---------- Archanai + Offering form ---------- */
+.archanai-area {
+  top: 255px;
+  left: 260px;
+  right: 260px;
+}
+
+.archanai-form {
+  display: grid;
+  grid-template-columns: 280px 240px;
+  gap: 0 55px;
+  justify-content: center;
+}
+
+.archanai-form label {
+  display: block;
+  margin: 12px 0 4px 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.archanai-form input[type="text"],
+.archanai-form select {
+  width: 100%;
+  height: 28px;
+  padding: 0 12px;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.archanai-form select option {
+  background: var(--brown);
+}
+
+.offerings {
+  padding-top: 8px;
+}
+
+.archanai-form .offering {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.archanai-form .offering input {
+  appearance: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  padding: 0;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.archanai-form .offering input:checked {
+  background: var(--gold);
+}
+
+.archanai-bottom {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.archanai-form button {
+  margin-top: 10px;
+  padding: 4px 22px;
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.archanai-form button:hover {
+  background: var(--gold);
+  color: var(--brown);
+}
+
+/* ---------- Gallery: bigger photo, year above it ---------- */
+.temple-thendayuthapani .slider-gallery {
+  gap: 54px;
+}
+
+.temple-thendayuthapani .slider-gallery .slides {
+  width: 540px;
+}
+
+.temple-thendayuthapani .gallery-photo {
+  width: 540px;
+  height: 365px;
+}
+
+.slide-year {
+  font-size: 16px;
+}
+
+/* ---------- Deities Info: scrolling text + pictures ---------- */
+.deities-scroll {
+  top: 262px;
+  left: 340px;
+  right: 340px;
+  padding-right: 22px;
+}
+
+.deities-scroll p {
+  margin-bottom: 16px;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.deities-img {
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+/* ---------- First page (welcome): solid panel ---------- */
+.temple-thendayuthapani .welcome-center {
+  width: 394px;
+  padding: 50px 0;
+  border-radius: 12px;
+  background: var(--brown);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  text-shadow: none;
+}
+
+.temple-thendayuthapani .continue-button {
+  background: var(--brown);
+}
+
+.temple-thendayuthapani .continue-button:hover {
+  background: var(--gold);
+}
+
+/* ===== Verse page (shown after the welcome pop-up, before Kali) ===== */
+.verse-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3px) brightness(0.35);   /* blur + darken the photo; change the numbers to taste */
+  background-color:rgba(90, 26, 26, 0.45) ;    
+  transform: scale(1.05);               /* hides the soft edges the blur makes */
+}
+
+.page-verse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(99, 53, 17, 0.68);   /* red, red, blue... see below */
+  z-index: 0;                            /* above the photo, below everything else */
+  pointer-events: none;
+}
+
+.verse-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 640px;
+  text-align: center;
+  z-index: 4;
+}
+
+.verse-text {
+  margin: 0 0 28px;
+  font-size: 19px;
+  line-height: 1.65;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+  font-family: 'Ilai Top';
+}
+
+.verse-link {
+  font-size: 22px;
+}
+
+.verse-link:hover {
+  text-decoration: underline;
+}

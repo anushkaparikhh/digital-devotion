@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome - Digital Devotion</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://use.typekit.net/cvd2mmi.css">
+</head>
+<body class="dark page-about has-sides">
+
+  <!-- WELCOME: temple entrance photo, then the "control of God" pop-up -->
+  <img class="gate-360" src="../images/sri-mariamman-temple.png" alt="A photo of the entrance to Sri Mariamman Temple.">
+  <img class="border-dark" src="../images/yellow-border.png" alt="A decorative yellow border.">
+
+  <div class="welcome-center">
+    WELCOME TO<br><br>
+    SRI MARIAMMAN TEMPLE
+    <small>ஸ்ரீ மாரியம்மன் கோயில்</small>
+  </div>
+
+  <!-- The pop-up opens when this button is clicked -->
+  <button class="continue-button" type="button" onclick="enterTemple()">CONTINUE INTO THE TEMPLE</button>
+
+
+  <script>
+    // OK -> etiquette page. Cancel -> stay here.
+    function enterTemple() {
+      if (confirm("Do you accept the control of God during this experience?")) {
+        location.href = "etiquette/etiquette.html";
+      }
+    }
+  </script>
+
+  
+
+  <!-- Footprint = HOME link -->
+  <a class="home-bottom" href="../index.html"><img class="footprint-gold" src="../images/yellow-feet.png" alt="A traditional Hindu symbol with two footprints and a swastika"></a>
+
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Devotion</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing page-index">
+
+  <!-- LANDING PAGE 1: the whole page is a link, so clicking anywhere opens the next page -->
+  <a class="landing-link" href="choose-temple/choose.html">
+
+    <!-- EDGE DECORATION: these fill the whole window (back to front).
+         Class = file name, sizes are in css/style.css -->
+    <img class="layer dashed-outline"  src="images/olive-green-dashed-border.png"  alt="An olive green dashed border at the edge of the window.">
+    <img class="layer border-blue"     src="images/blue-rectangle.png"     alt="A blue rectangle border.">
+    <img class="layer border-flourish" src="images/decorative-border-blue.png" alt="A blue, decorative border.">
+
+    <!-- Corner stars (same image four times) -->
+    <img class="star star-top-left"     src="images/star.png" alt="">
+    <img class="star star-top-right"    src="images/star.png" alt="">
+    <img class="star star-bottom-left"  src="images/star.png" alt="">
+    <img class="star star-bottom-right" src="images/star.png" alt="">
+
+    <!-- Red text that loops around the edge of the window (path + repeats are made by js/ticker.js) -->
+    <svg class="ticker" viewBox="0 0 1280 832" aria-hidden="true">
+      <path id="ticker-path" fill="none" d="M50 26 H1230 A24 24 0 0 1 1254 50 V782 A24 24 0 0 1 1230 806 H50 A24 24 0 0 1 26 782 V50 A24 24 0 0 1 50 26 Z" />
+      <text><textPath href="#ticker-path">PRAY IN OUR VIRTUAL TEMPLE * <animate attributeName="startOffset" from="0" to="-300" dur="5s" repeatCount="indefinite" /></textPath></text>
+    </svg>
+
+    <!-- CENTRE CONTENT: sits on a stage that scales with the window -->
+    <div class="stage">
+      <p class="welcome-text">WELCOME TO YOUR</p>
+
+      <!-- The big "Digital" title is an image -->
+      <img class="digital" src="images/digital-text.png" alt="The words 'Digital' in a serif font.">
+
+      <p class="devotion">DEVOTION!</p>
+      <p class="explain">My explanation goes here</p>
+
+      <img class="footprint-pink" src="images/hindu-feet.png" alt="A traditional Hindu symbol with two footprints and a swastika">
+    </div>
+  </a>
+
+  <script src="js/ticker.js"></script>
+</body>
+</html>

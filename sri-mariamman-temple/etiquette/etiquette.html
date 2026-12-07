@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temple Etiquette - Digital Devotion</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body class="dark page-etiquette has-sides">
+
+  <!-- MENU + TEMPLE ETIQUETTE: ticking the box opens the About page -->
+  <img class="ceiling" src="../../images/temple-interior.jpg" alt="An image inside Sri Mariamman Temple">
+  <div class="brown-tint"></div>   <!-- brown colour over the blurred photo -->
+  <img class="border-dark" src="../../images/light-yellow-border.png" alt="A yellow, decorative border.">
+
+  <div class="etiquette-layout">
+    <div class="title">
+      SRI MARIAMMAN TEMPLE
+      <small>ஸ்ரீ மாரியம்மன் கோயில்</small>
+    </div>
+
+    <div class="page-heading">Temple Etiquette</div>
+
+    <div class="box">
+      <div class="box-head">please read the instructions<br>fully before proceeding.</div>
+      <div class="box-scroll">
+        <p><strong>What to wear when visiting a Hindu Temple?</strong></p>
+        <p>The basic dress code when visiting a Hindu Temple is: shoulders must be covered (easily done with a scarf or a shawl) and trousers or skirts must cover at least knees.</p>
+        <p>It is best to avoid anything too tight, too short and too revealing. Generally it is better to wear too much rather than too little when visiting a temple.</p>
+        <p>For those who are not appropriately dressed, temples do provide shawls, cover-ups and wraps.</p>
+        <p>Footwear should be removed outside the temple. Most temples will have a space designated for footwear to be left safely.</p>
+      </div>
+    </div>
+
+    <label class="agree">
+      <input type="checkbox" onchange="if (this.checked) location.href = '../about/about.html'">
+      I will abide by temple etiquette.
+    </label>
+  </div>
+
+      <!-- SIDE RECTANGLES + FLOWING TEXT -->
+  <div class="side-text">
+    <div class="side-rect side-rect-left"></div>
+    <div class="side-rect side-rect-right"></div>
+    <div class="side-flow">
+      <p>lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore praesentium magna non ducimus nulla eum facere laborum dolores nostrud imperdiet rerum distinctio placeat dignissimos dolore dolor commodo duis blanditiis autem vero fuga id est sint ut aute velit cillum ex tempor assumenda cillum eiusmod irure et lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore.</p>
+      <p>Add more paragraphs here. When the left rectangle is full, the text continues in the right one.</p>
+    </div>
+  </div>
+
+  <button class="pause-button" type="button" title="Pause / play music">&#10074;&#10074;</button>
+
+  <!-- Music for this page (put your file in /audio) -->
+  <audio id="music" src="../../audio/etiquette.mp3" loop autoplay></audio>
+
+  <script src="../../js/music.js"></script>
+</body>
+</html>

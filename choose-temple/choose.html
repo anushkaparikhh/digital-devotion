@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose your site of worship - Digital Devotion</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="landing page-choose">
+
+  <!-- LANDING PAGE 2 -->
+    <!-- EDGE DECORATION: these fill the whole window (back to front).
+         Class = file name, sizes are in css/style.css -->
+    <img class="layer dashed-outline"  src="../images/olive-green-dashed-border.png"  alt="An olive green dashed border at the edge of the window.">
+    <img class="layer border-blue"     src="../images/blue-rectangle.png"     alt="A blue rectangle border.">
+    <img class="layer border-flourish" src="../images/decorative-border-blue.png" alt="A blue, decorative border.">
+
+    <!-- Corner stars (same image four times) -->
+    <img class="star star-top-left"     src="../images/star.png" alt="">
+    <img class="star star-top-right"    src="../images/star.png" alt="">
+    <img class="star star-bottom-left"  src="../images/star.png" alt="">
+    <img class="star star-bottom-right" src="../images/star.png" alt="">
+
+    <!-- Red text that loops around the edge of the window (path + repeats are made by js/ticker.js) -->
+    <svg class="ticker" viewBox="0 0 1280 832" aria-hidden="true">
+      <path id="ticker-path" fill="none" d="M50 26 H1230 A24 24 0 0 1 1254 50 V782 A24 24 0 0 1 1230 806 H50 A24 24 0 0 1 26 782 V50 A24 24 0 0 1 50 26 Z" />
+      <text><textPath href="#ticker-path">PRAY IN OUR VIRTUAL TEMPLE * <animate attributeName="startOffset" from="0" to="-300" dur="5s" repeatCount="indefinite" /></textPath></text>
+    </svg>
+
+  <!-- CENTRE CONTENT: sits on a stage that scales with the window -->
+  <div class="stage">
+
+    <!-- Compass image (make NE the top direction in the picture itself) -->
+    <img class="compass" src="../images/compass.png" alt="Compass">
+
+    <!-- A temple. Write its counts in the style line. Each ring is one type of digital presence.
+         Class "temple-1" sets where it sits on the page (see css/style.css). -->
+    <a class="temple temple-1" href="../sri-mariamman-temple/index.html" style="--reviews:450; --social:420; --web:0">
+      <span class="temple-name">Sri Mariamman Temple</span>
+      <span class="ring ring-web"></span>
+      <span class="ring ring-social"></span>
+      <span class="ring ring-reviews"></span>
+      <span class="core"></span>
+      <span class="label label-reviews">Reviews: 450</span>
+      <span class="label label-social">Social media: 420</span>
+      <span class="label label-web">Websites: 0</span>
+    </a>
+
+    <a class="temple temple-2" href="#" style="--reviews:25; --social:12; --web:0">
+      <span class="temple-name">Sri Veeramalaiamman Temple</span>
+      <span class="ring ring-web"></span>
+      <span class="ring ring-social"></span>
+      <span class="ring ring-reviews"></span>
+      <span class="core"></span>
+      <span class="label label-reviews">Reviews: 25</span>
+      <span class="label label-social">Social media: 12</span>
+      <span class="label label-web">Websites: 0</span>
+    </a>
+
+    <a class="temple temple-3" href="#" style="--reviews:10; --social:30; --web:0">
+      <span class="temple-name">Temple 3</span>
+      <span class="ring ring-web"></span>
+      <span class="ring ring-social"></span>
+      <span class="ring ring-reviews"></span>
+      <span class="core"></span>
+      <span class="label label-reviews">Reviews: 10</span>
+      <span class="label label-social">Social media: 30</span>
+      <span class="label label-web">Websites: 0</span>
+    </a>
+
+    <p class="welcome-text">WELCOME TO YOUR</p>
+
+    <!-- The big "Digital" title is an image -->
+    <img class="digital" src="../images/digital-text.png" alt="The words 'Digital' in a serif font.">
+
+    <p class="devotion">DEVOTION! <span class="info" title="Your tooltip text here">i</span></p>
+
+    <img class="pray-left"  src="../images/pray-left.png"  alt="">
+    <img class="pray-right" src="../images/pray-right.png" alt="">
+
+    <p class="pin-label pin-label-left">your location</p>
+    <img class="pin-left" src="../images/pin.png" alt="A pin indicating a location.">
+
+    <p class="pin-label pin-label-right">???</p>
+    <img class="pin-right" src="../images/pin.png" alt="A pin indicating a location.">
+
+    <img class="dashed-line" src="../images/dashed-line.png" alt="A dashed line connecting two pins">
+
+    <!-- Drop-down menu. Each option's value is the page it opens. -->
+    <details class="worship">
+    <summary>Choose your site of worship !</summary>
+    <ul class="worship-list">
+      <li><a href="../sri-mariamman-temple/index.html">Sri Mariamman Temple</a></li>
+      <li><a href="../sri-veeramalaiamman-temple/index.html">Sri Veeramalaiamman Temple</a></li>
+      <li><a href="../sri-thendayuthapani-temple/index.html">Sri Thendayuthapani Temple</a></li>
+    </ul>
+    </details>
+
+    <!-- Footprint = HOME link -->
+    <a class="home" href="../index.html"><img class="footprint-pink" src="../images/hindu-feet.png" alt="Home button represented as a traditional Hindu symbol with two footprints and a swastika"></a>
+  </div>
+  <script src="../js/ticker.js"></script>
+</body>
+</html>
