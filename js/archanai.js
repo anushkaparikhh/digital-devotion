@@ -1,8 +1,3 @@
-/* ==========================================================
-   ARCHANAI + OFFERING FORM
-   Total amount = price of the archanai + price of the chosen offering.
-   Pressing Send shows "You have been blessed".
-   ========================================================== */
 const form = document.getElementById("archanai-form");
 const archanai = document.getElementById("archanai");
 const total = document.getElementById("total");
@@ -16,9 +11,9 @@ function updateTotal() {
   total.textContent = "$" + (archanaiPrice + offeringPrice).toFixed(2);
 }
 
-form.addEventListener("change", updateTotal);   // runs when the archanai or an offering is changed
+form.addEventListener("change", updateTotal);  
 
 form.addEventListener("submit", function (event) {
-  event.preventDefault();                        // stay on this page
-  alert("You have been blessed");
+  event.preventDefault();                      
+  alert("You have been blessed!");
 });

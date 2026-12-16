@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Online Prayer Service - Digital Devotion</title>
+  <title>Digital Devotion</title>
   <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" type="image/png" href="../../images/hindu-feet.png">
 </head>
 <body class="dark page-services has-sides">
 
-  <!-- Gods marquee. Keep the two sets identical. -->
   <div class="gods">
     <div class="gods-track">
       <div class="gods-set">
@@ -48,7 +48,6 @@
 
   <img class="border-dark" src="../../images/light-yellow-border.png" alt="A yellow, decorative border.">
 
-  <!-- Footprint = HOME link -->
   <a class="home-top" href="../../index.html"><img class="footprint-gold" src="../../images/yellow-feet.png" alt="A traditional Hindu symbol with two footprints and a swastika"></a>
 
   <div class="title">
@@ -56,28 +55,23 @@
     <small>ஸ்ரீ மாரியம்மன் கோயில்</small>
   </div>
 
-  <!-- SIDE RECTANGLES + FLOWING TEXT
-       Copy this whole block onto any page (and add class "has-sides" to <body>).
-       Text fills the LEFT rectangle first, then continues in the RIGHT one.
-       Rectangle size and position: see ".side-text" in css/style.css -->
   <div class="side-text">
     <div class="side-rect side-rect-left"></div>
     <div class="side-rect side-rect-right"></div>
     <div class="side-flow">
-      <p>lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore praesentium magna non ducimus nulla eum facere laborum dolores nostrud imperdiet rerum distinctio placeat dignissimos dolore dolor commodo duis blanditiis autem vero fuga id est sint ut aute velit cillum ex tempor assumenda cillum eiusmod irure et lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore.</p>
-      <p>lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore praesentium magna non ducimus nulla eum facere laborum dolores nostrud imperdiet rerum distinctio placeat dignissimos dolore dolor commodo duis blanditiis autem vero fuga id est sint ut aute velit cillum ex tempor assumenda cillum eiusmod irure et lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore.</p>
-      <p>lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore praesentium magna non ducimus nulla eum facere laborum dolores nostrud imperdiet rerum distinctio placeat dignissimos dolore dolor commodo duis blanditiis autem vero fuga id est sint ut aute velit cillum ex tempor assumenda cillum eiusmod irure et lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore.</p>
-      <p>lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore praesentium magna non ducimus nulla eum facere laborum dolores nostrud imperdiet rerum distinctio placeat dignissimos dolore dolor commodo duis blanditiis autem vero fuga id est sint ut aute velit cillum ex tempor assumenda cillum eiusmod irure et lorem ipsum dolor sit amet consectetur adipiscing elit deserunt quos in eu dolore.</p>
+      <p>Archanai is a Hindu prayer practice in which a priest makes an offering to a specific deity on a devotee's behalf ("Poojas and Services"). The Sri Mariamman Temple offers this service digitally for a fee (Sri Mariamman Temple, "Term Archanai"). What does it mean to place a religious prayer under a price tag? Can this technology be considered an accessible religious resource when it has financial barriers?</p>
+      <p>"The Impact of Commercialisation on the Spiritual Essence of Hindu Temples," an article analyzing paid darshan and the monetization of religious practice comments on a now normalized practice. For example, the International Society for Krishna Consciousness in Bengaluru did not require financial transactions. Instead, it placed QR codes and donation counters to encourage donations to the temple. The Sri Mariamman Temple's archanai process is a larger step beyond these practices in India. Here, "donations" are required to participate in a religious practice.</p>
+      <p>This service complicates the idea of accessibility. It is available digitally to anyone with web access, but it is out of reach for those who cannot afford the price of archanai regularly.</p>
+      <p>On the Etiquette page, I asked how a website can create barriers to disobedience, and I find this process to be a concrete example. The dropdown menus and form-like structure restrict movement and disobedience. In a physical space, the offering could be accompanied by spoken prayer (Gyan). Here it is reduced to a transaction that limits the devotee's body and voice in their conversation with the deities.</p>
     </div>
   </div>
 
-  <!-- Scrolling area (stays inside the border) -->
   <div class="content">
     <form class="service-form" id="service-form" action="#">
 
       <div class="form-col">
         <label for="archanai">Term Archanai:</label>
-        <!-- The number in value="" is the price PER DAY. Edit names and prices here. -->
+
         <select id="archanai">
           <option value="0">Select Archanai</option>
           <option value="0.75">Fruit Archanai (S$0.75 per service)</option>
@@ -189,9 +183,10 @@
       <a href="../reviews/reviews.html">Reviews</a>
   </nav>
 
-  <audio id="music" src="../../audio/services.mp3" loop autoplay></audio>
+  <audio id="music" src="../../audio/smt/04 concert - Sri Mariamman Temple Singapore Paattu Kachcheri  V M  Mahali [WT55H43kdBg].mp3" loop autoplay></audio>
 
   <script src="../../js/music.js"></script>
   <script src="../../js/services.js"></script>
+  <script src="../../js/side-text.js"></script>
 </body>
 </html>
